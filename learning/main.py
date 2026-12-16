@@ -93,7 +93,7 @@ def main():
             key=lambda x: x[1],
             reverse=False
         ):
-            decode_table.update({key: item})
+            decode_table.update({item: key})
 
         with open('./encode.json', 'w', encoding='utf-8') as file:
             json.dump(encode_table, file, indent=4, ensure_ascii=False)
