@@ -2,10 +2,12 @@ from datasets import load_dataset
 from pathlib import Path
 from collections.abc import Iterable
 import json
+from random import shuffle
 
 TEXT_ALPHABET = "abcdefghijklmnopqrstuvwxyzáčďéěíňóřšťúůýž"
 
 CODE_ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+CODE_ALPHABET_LEN = 12
 
 
 def load_ds():
@@ -29,7 +31,7 @@ def compress_file(ds_path):
     for letter in TEXT_ALPHABET:
         counts.update({letter: fulltext.count(letter)})
 
-    result = greedy_splits(counts, 26)
+    result = greedy_splits(counts, CODE_ALPHABET_LEN)
     return result
 
 
@@ -63,7 +65,9 @@ def encode_tree(tree, prefix: str = ""):
         return {list(tree.keys()).pop(0): prefix}
     elif isinstance(tree, Iterable):
         table = {}
-        for subtree, code in zip(tree, CODE_ALPHABET):
+        shuffle_alphabet = list(CODE_ALPHABET)[:CODE_ALPHABET_LEN]
+        # shuffle(shuffle_alphabet)
+        for subtree, code in zip(tree, shuffle_alphabet):
             table = table | encode_tree(subtree, prefix+code)
         return table
     else:
